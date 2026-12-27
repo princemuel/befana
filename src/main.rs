@@ -1,3 +1,3 @@
 fn main() {
-    println!("Hello, world!");
+    println!("aoc: not built yet");
 }

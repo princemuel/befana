@@ -18,6 +18,7 @@
         "imports": {
           "granularity": { "enforce": true, "group": "module" },
           "merge": { "glob": true },
+          "prefixExternPrelude": false,
           "preferNoStd": true,
           "preferPrelude": true,
         },
