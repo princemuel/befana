@@ -1291,3 +1291,8 @@ scripts/readmes
 
 .direnv/
 result
+
+# befana: never commit puzzle text, inputs or local state (spec R7)
+/.befana/
+/inputs/
+/puzzles/

@@ -1,15 +1,12 @@
 [package]
-name         = "befana"
-version      = "0.1.0"
-edition      = "2024"
-rust-version = "1.100"
-license      = "MIT OR Apache-2.0"
+name    = "befana"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
 
 [[bin]]
 name = "befana"
 path = "src/main.rs"
-
-[dependencies]
 
 [lints.clippy]
 # Groups (priority -1 so every individual entry below overrides them)
@@ -24,8 +21,8 @@ must_use_candidate       = "warn"
 # match_same_arms          = "allow"
 # missing_errors_doc       = "allow"
 # missing_panics_doc       = "allow"
-similar_names  = "allow"
-too_many_lines = "allow"
+similar_names            = "allow"
+too_many_lines           = "allow"
 
 # Deny: undefined behaviour or silent miscompilation
 default_union_representation   = "deny"
@@ -50,7 +47,7 @@ fallible_impl_from                = "warn"
 iter_on_empty_collections         = "warn"
 iter_on_single_items              = "warn"
 iter_with_drain                   = "warn"
-large_stack_frames                = "warn"
+large_unopt_stack_frames          = "warn"
 missing_const_for_fn              = "warn"
 needless_collect                  = "warn"
 needless_pass_by_ref_mut          = "warn"
@@ -64,6 +61,7 @@ set_contains_or_insert            = "warn"
 significant_drop_in_scrutinee     = "warn"
 single_option_map                 = "warn"
 string_lit_as_bytes               = "warn"
+struct_excessive_bools            = "allow"
 too_long_first_doc_paragraph      = "warn"
 trailing_empty_array              = "warn"
 trait_duplication_in_bounds       = "warn"
@@ -74,7 +72,6 @@ unused_peekable                   = "warn"
 use_self                          = "warn"
 useless_let_if_seq                = "warn"
 volatile_composites               = "warn"
-struct_excessive_bools            = "allow"
 
 # Restriction (cherry-picked; never enable the whole group)
 alloc_instead_of_core             = "warn"
@@ -147,30 +144,30 @@ rust_2018_idioms = { level = "warn", priority = -1 }
 
 # Deny: soundness
 ffi_unwind_calls       = "deny"
-unsafe_op_in_unsafe_fn = "deny"
 # Modules that call libc opt in with #![expect(unsafe_code)] (spec S9).
 unsafe_code            = "deny"
+unsafe_op_in_unsafe_fn = "deny"
 
-let_underscore_drop = "allow"
-ambiguous_negative_literals       = "warn"
-deref_into_dyn_supertrait         = "warn"
-impl_trait_redundant_captures     = "warn"
-meta_variable_misuse              = "warn"
-non_ascii_idents                  = "warn"
-redundant_imports                 = "warn"
-redundant_lifetimes               = "warn"
-single_use_lifetimes              = "warn"
-trivial_casts                     = "warn"
-trivial_numeric_casts             = "warn"
-unit_bindings                     = "warn"
-unnameable_types                  = "warn"
-unreachable_pub                   = "warn"
-unused_import_braces              = "warn"
-unused_lifetimes                  = "warn"
-unused_must_use                   = "warn"
-unused_macro_rules                = "warn"
-unused_qualifications             = "warn"
-variant_size_differences          = "warn"
+ambiguous_negative_literals   = "warn"
+deref_into_dyn_supertrait     = "warn"
+impl_trait_redundant_captures = "warn"
+let_underscore_drop           = "allow"
+meta_variable_misuse          = "warn"
+non_ascii_idents              = "warn"
+redundant_imports             = "warn"
+redundant_lifetimes           = "warn"
+single_use_lifetimes          = "warn"
+trivial_casts                 = "warn"
+trivial_numeric_casts         = "warn"
+unit_bindings                 = "warn"
+unnameable_types              = "warn"
+unreachable_pub               = "warn"
+unused_import_braces          = "warn"
+unused_lifetimes              = "warn"
+unused_macro_rules            = "warn"
+unused_must_use               = "warn"
+unused_qualifications         = "warn"
+variant_size_differences      = "warn"
 # missing_docs              = "warn"  # enable once the public API settles
 # unused_crate_dependencies = "warn"  # noisy with dev-dependencies
 
@@ -186,5 +183,5 @@ debug     = false
 opt-level     = 3
 strip         = "symbols"
 lto           = "thin"
-panic         = "unwind" # lets the panic hook exit 1 and database transactions roll back
+panic         = "unwind"  # lets the panic hook exit 1 and database transactions roll back
 codegen-units = 1

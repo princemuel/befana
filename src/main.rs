@@ -1,3 +1,3 @@
 fn main() {
-    println!("aoc: not built yet");
+    println!("befana: not built yet");
 }
