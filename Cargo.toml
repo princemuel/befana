@@ -1,11 +1,12 @@
 [package]
-name         = "aockit"
+name         = "befana"
 version      = "0.1.0"
 edition      = "2024"
+rust-version = "1.100"
 license      = "MIT OR Apache-2.0"
 
 [[bin]]
-name = "aoc"
+name = "befana"
 path = "src/main.rs"
 
 [dependencies]
