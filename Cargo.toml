@@ -1,12 +1,20 @@
 [package]
-name    = "befana"
-version = "0.1.0"
-edition = "2024"
-license = "MIT OR Apache-2.0"
+name         = "befana"
+version      = "0.1.0"
+edition      = "2024"
+rust-version = "1.100"
+license      = "MIT OR Apache-2.0"
 
 [[bin]]
 name = "befana"
 path = "src/main.rs"
+
+[dependencies]
+clap      = { version = "4", features = ["derive", "env", "wrap_help"] }
+thiserror = "2"
+
+[dev-dependencies]
+tempfile = "3"
 
 [lints.clippy]
 # Groups (priority -1 so every individual entry below overrides them)
@@ -47,7 +55,7 @@ fallible_impl_from                = "warn"
 iter_on_empty_collections         = "warn"
 iter_on_single_items              = "warn"
 iter_with_drain                   = "warn"
-large_unopt_stack_frames          = "warn"
+large_stack_frames                = "warn"
 missing_const_for_fn              = "warn"
 needless_collect                  = "warn"
 needless_pass_by_ref_mut          = "warn"

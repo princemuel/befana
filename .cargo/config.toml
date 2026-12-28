@@ -1,11 +1,2 @@
-[net]
-offline = true
-
 [registry]
 global-min-publish-age = "7 days"
-
-[source.crates-io]
-replace-with = "vendored-sources"
-
-[source.vendored-sources]
-directory = "vendor"
