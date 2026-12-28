@@ -19,6 +19,6 @@ jobs:
         with:
           persist-credentials: false
       - name: Install toolchain
-        # Reads rust-toolchain.toml (channel = "nightly", profile = "default")
+        # Reads rust-toolchain.toml
         run: rustup show active-toolchain
       - run: ./scripts/check.sh
