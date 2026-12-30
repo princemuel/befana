@@ -5,9 +5,14 @@ use std::ffi::OsString;
 use clap::{ArgMatches, Args as _, CommandFactory as _, FromArgMatches as _};
 
 pub mod cli;
+pub mod clock;
 mod cmd;
+pub mod config;
 pub mod error;
 pub mod output;
+pub mod target;
+pub mod trust;
+pub mod workspace;
 
 /// A parsed command line together with the name of the chosen command.
 #[derive(Debug)]

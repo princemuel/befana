@@ -18,7 +18,7 @@ tmp
 /out-tsc
 
 # Compiled Rust Directory
-target
+/target
 
 # Dependency directories
 node_modules/

@@ -5,20 +5,46 @@ use core::fmt::Write as _;
 
 use crate::error::BefanaError;
 
+/// Whether `c` can drive a terminal, break a line or reorder the text on it.
+const fn is_control(c: char) -> bool {
+    // Beyond Unicode's controls: the line and paragraph separators and the
+    // bidirectional controls.
+    c.is_control()
+        || matches!(
+            c,
+            '\u{61c}' | '\u{200e}' | '\u{200f}' | '\u{2028}'..='\u{202e}' | '\u{2066}'..='\u{2069}'
+        )
+}
+
+/// `text` with control characters escaped, so that what a repository wrote
+/// cannot move the cursor, hide text or forge a line (spec S4).
+#[must_use]
+pub fn escape_controls(text: &str) -> String {
+    text.chars().fold(String::new(), |mut out, c| {
+        if is_control(c) {
+            out.extend(c.escape_default());
+        } else {
+            out.push(c);
+        }
+        out
+    })
+}
+
 /// Renders an error for stderr. With `verbose` the cause chain follows.
 #[must_use]
 pub fn human_error(error: &BefanaError, verbose: bool) -> String {
-    let mut out = format!("error: {error}\n");
+    let lines: Vec<_> = error.lines().iter().map(|line| escape_controls(line)).collect();
+    let mut out = format!("error: {}\n", lines.join("\n"));
     if let Some(hint) = error.hint() {
         out.push_str("hint: ");
-        out.push_str(hint);
+        out.push_str(&escape_controls(hint));
         out.push('\n');
     }
     if verbose {
         let mut cause = error.source();
         while let Some(current) = cause {
             // Writing to a `String` cannot fail.
-            _ = writeln!(out, "  caused by: {current}");
+            _ = writeln!(out, "  caused by: {}", escape_controls(&current.to_string()));
             cause = current.source();
         }
     }
@@ -47,7 +73,8 @@ fn json_string(text: &str) -> String {
             '\\' => out.push_str("\\\\"),
             '\n' => out.push_str("\\n"),
             // Writing to a `String` cannot fail.
-            c if c < ' ' => _ = write!(out, "\\u{:04x}", u32::from(c)),
+            // Each is below U+10000, so one `\u` escape holds it.
+            c if is_control(c) => _ = write!(out, "\\u{:04x}", u32::from(c)),
             c => out.push(c),
         }
     }

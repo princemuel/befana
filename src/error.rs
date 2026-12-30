@@ -66,10 +66,11 @@ impl ErrorKind {
 /// Messages and hints are lower-case without a trailing period (spec §12.2).
 /// They must never contain the session cookie (spec S1).
 #[derive(Debug, thiserror::Error)]
-#[error("{message}")]
+#[error("{}", .lines.join("\n"))]
 pub struct BefanaError {
     kind: ErrorKind,
-    message: String,
+    /// The message. Only these breaks between lines are printed as breaks.
+    lines: Vec<String>,
     hint: Option<String>,
     #[source]
     source: Option<Source>,
@@ -79,7 +80,20 @@ impl BefanaError {
     /// Creates an error with no hint and no cause.
     #[must_use]
     pub fn new(kind: ErrorKind, message: impl Into<String>) -> Self {
-        Self { kind, message: message.into(), hint: None, source: None }
+        Self { kind, lines: vec![message.into()], hint: None, source: None }
+    }
+
+    /// Like [`BefanaError::new`], for several problems reported one per line.
+    #[must_use]
+    pub const fn listing(kind: ErrorKind, lines: Vec<String>) -> Self {
+        Self { kind, lines, hint: None, source: None }
+    }
+
+    /// The message, one entry per line. An entry may hold text from a
+    /// repository, so it is escaped before it reaches a terminal.
+    #[must_use]
+    pub fn lines(&self) -> &[String] {
+        &self.lines
     }
 
     /// Adds the line that tells the user how to fix the problem.

@@ -1,5 +1,6 @@
 //! Command dispatch. Each command gets its own module when it is built.
 
+mod trust;
 mod version;
 
 use std::io;
@@ -18,6 +19,7 @@ pub(crate) fn dispatch(cli: &Cli, name: &str) -> Result<(), BefanaError> {
     check_globals(cli)?;
     match cli.command {
         Command::Version => version::run(cli.global.json, &mut io::stdout().lock()),
+        Command::Trust(ref args) => trust::run(&cli.global, args.hash.as_deref()),
         _ => {
             Err(BefanaError::new(ErrorKind::Internal, format!("'befana {name}' is not built yet")))
         }
